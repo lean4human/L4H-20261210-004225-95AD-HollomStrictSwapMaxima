@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At k = n = 1, the host has two vertices and its one-edge perfect matching is within the quantified domain.",
+      "clause": "host-and-matching",
+      "conclusion": "The universal maximum and gap obligations apply to every perfect matching of that host that meets the strict swap hypothesis.",
+      "definitions": "Non-diagonal elements of Sym2 V are the edges of the complete simple graph. Perfect M requires exactly one incident matching edge at each vertex and excludes loops.",
+      "dependencies": "The target uses Mathlib unordered pairs, finite sets, cardinality and Fin k. The colour labelling is equivalent to the paper’s [k].",
+      "hypotheses": "The two positivity hypotheses and the cardinality equality give K_{2kn}. The map to Fin k gives arbitrary palette assignments, with diagonal values immaterial.",
+      "nonvacuity": "The complete graph on 2kn vertices has a perfect matching by pairing vertices. The target separately requires witnesses that also satisfy Strict.",
+      "quantifiers": "Every positive palette size k is fixed before quantifying over finite vertex types, positive n, all colourings and all eligible matchings.",
+      "scope_and_credit": "The host and palette are those of Hollom’s introduction and Question 4.1 in arXiv:2410.07993v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When a colour is absent from M its summand is n. The integer subtraction records deficits as well as surpluses.",
+      "clause": "imbalance-score",
+      "conclusion": "The integer sum is the colour imbalance f from equation (1.2), with c made explicit in the manuscript notation.",
+      "definitions": "The cardinality of the filter c e = q is the paper’s m_i(M), and the absolute value acts on the integer difference from n.",
+      "dependencies": "The definition uses only the filtered-edge cardinality and the finite sum and absolute value operations provided by Mathlib.",
+      "hypotheses": "Every use in the target fixes the same n, colouring and palette for the matching scores under comparison.",
+      "nonvacuity": "Each summand is nonnegative, and score zero means all colour classes of the matching have their prescribed size.",
+      "quantifiers": "The sum runs once over every palette colour, including any colour that occurs zero times in the matching.",
+      "scope_and_credit": "Equation (1.2) is Hollom’s score f. The sum of squares g discussed in the proof of Theorem 2.1 is a separate function.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With exactly one matching edge no eligible swap exists. The universal strictness condition then holds vacuously.",
+      "clause": "strict-swaps",
+      "conclusion": "The original score must be strictly smaller than the score after each reconnection. Equal scores therefore fail the strict condition.",
+      "definitions": "The swap removes uv and xy and inserts ux and vy as unordered pairs. Membership in a perfect matching forces the four endpoints to be distinct.",
+      "dependencies": "Mathlib Sym2 identifies each edge with its reverse orientation. Finset erase and insert implement the two replacements.",
+      "hypotheses": "The inequalities are required when both specified edges are in M and they are distinct. Perfect M is required in every target use of Strict.",
+      "nonvacuity": "For at least two matching edges the endpoint choices give actual distinct pairs and test both ways of reconnecting them.",
+      "quantifiers": "All ordered endpoint choices for two distinct matching edges are tested. Reversing x and y yields the other reconnection.",
+      "scope_and_credit": "Claim 2.2 provides the swap operation. The strict increase of the absolute-deviation score is specified by Question 4.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = n = 1 the host has one edge and the required size of its single colour class is one.",
+      "clause": "host-balance",
+      "conclusion": "Balanced n c requires equal host colour counts. Perfectness and strict local minimality remain separate predicates on the chosen matching.",
+      "definitions": "The host filters all unordered pairs to remove diagonals. Dividing the complete graph’s edge count equally among k colours gives n(2kn−1).",
+      "dependencies": "The finite enumeration of Sym2 V supplies host edges, and the non-diagonal filter ensures arbitrary values on loops have no effect.",
+      "hypotheses": "The host cardinality is 2kn and k and n are positive, so equal class sizes coincide with the prescribed count in each colour.",
+      "nonvacuity": "The balanced maximum includes a positive-size witness for every k, and the stated sharp gap witnesses also use balanced hosts.",
+      "quantifiers": "The equality ranges over every palette element q, and the target requires it in the balanced bound and balanced witnesses.",
+      "scope_and_credit": "Equal counts are the source paper’s balance condition. Question 4.1 has literal arbitrary-colouring wording within that balanced context.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Under k > 0 the small-colour branch covers k = 1 and k = 2. The threshold occurs at k = 3.",
+      "clause": "unrestricted-upper-bound",
+      "conclusion": "The score is at most zero up to k = 2 and at most two from k = 3 onward, exactly the two upper-bound branches in the manuscript.",
+      "definitions": "The score is the sum of absolute deviations of the perfect matching. Strict requires both reconnections to increase that score.",
+      "dependencies": "The upper bound uses the local score and Strict definitions. The fixed upstream result states the identical case split.",
+      "hypotheses": "The host colouring has the given palette of k colours and the matching is perfect and strict. Its colour class sizes can vary freely.",
+      "nonvacuity": "The separate existence clause for the unrestricted maximum guarantees that each of these upper bounds is achieved for some positive n.",
+      "quantifiers": "The bound applies to every positive n, every host of the given cardinality, every palette colouring and every eligible M.",
+      "scope_and_credit": "The exact unrestricted upper bound answers the first sentence of Hollom’s Question 4.1 in its literal reading. Its values come from TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case k = 1 can use n = 1, where strictness is vacuous. The frozen existential allows the required n to depend on k.",
+      "clause": "unrestricted-attainment",
+      "conclusion": "The matching realizes score zero or two according to the same threshold k ≤ 2 used in the unrestricted universal bound.",
+      "definitions": "The host Fin m × Bool has 2m vertices. The equality m = k n gives precisely the size used for the universal bound.",
+      "dependencies": "The witness uses finite index types and a two-element Bool factor. The pinned result carries the corresponding existential witnesses.",
+      "hypotheses": "The chosen M must be perfect and strict with respect to the chosen c. The quantified colouring can have unequal class sizes.",
+      "nonvacuity": "The clause explicitly demands a colouring and a qualifying matching with equality for every positive palette size.",
+      "quantifiers": "For each positive k, this branch chooses some positive n and then a colouring and matching at that size.",
+      "scope_and_credit": "Hollom asks for the largest value admitting such a colouring and matching. This existence clause fulfills the attainment part of that request.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The balanced branch gives zero at k = 3 and two at k = 4. Its existential size condition also covers k = 4 without requiring n = 1.",
+      "clause": "balanced-maximum",
+      "conclusion": "Both the upper bound and its attaining score are zero up to k = 3 and two for k ≥ 4, so each stated maximum is realized.",
+      "definitions": "Balance fixes the count of each colour among host edges. The matching score still uses deviations from n among matching edges.",
+      "dependencies": "Mathlib supplies a finite type of unordered pairs for the host. The fixed theorem’s balancedHost conjunct carries the same bound and witnesses.",
+      "hypotheses": "The condition Balanced n c is imposed explicitly on the universal input and on the witness, alongside perfectness and strictness of M.",
+      "nonvacuity": "The second conjunct requires an actual balanced colouring and a qualifying matching that attains the bound for each positive k.",
+      "quantifiers": "For every positive k the upper bound ranges over all positive n, and the existential example can choose a positive n depending on k.",
+      "scope_and_credit": "The balanced branch addresses the setting surrounding Question 4.1 in Hollom’s paper. The exact threshold and attainment come from the fixed TrureTuring theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The local and global scores can coincide, and equality at the upper end is allowed. The signed difference is evaluated in the integers.",
+      "clause": "same-colouring-gap",
+      "conclusion": "The goal asserts existence of an actual minimizer and both inequalities bounding the difference between the local score and the minimum.",
+      "definitions": "The same c, n and vertex type occur in all three scores. A global minimizer minimizes over every perfect matching of that fixed host.",
+      "dependencies": "The finitely many matchings and their nonnegative integer scores underlie the minimizing assertion in the fixed upstream theorem.",
+      "hypotheses": "The existing M is a perfect matching whose score strictly increases under any swap. The universal gap comparison applies to arbitrary colourings.",
+      "nonvacuity": "The given M is a member of the comparison class. There are only finitely many matchings in the finite host, so an actual minimizer exists.",
+      "quantifiers": "For each eligible c and M the proposition chooses N, and then requires its score to bound the score of every perfect matching P from below.",
+      "scope_and_credit": "This is the second sentence of Hollom’s Question 4.1, answered quantitatively. The minimum over perfect matchings uses the colouring chosen in the first sentence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sharpness promise starts at k = 5. Smaller palettes still fall under the general gap bound and their respective maximum clauses.",
+      "clause": "balanced-gap-attainment",
+      "conclusion": "The two specified scores are exactly two and zero. Every score is nonnegative, so N realizes the global minimum and the gap is two.",
+      "definitions": "The host Fin k × Bool has 2k vertices. Its balance test uses n = 1, and M and N are scored in the same colouring.",
+      "dependencies": "The fixed result’s final conjunct provides these witnesses. Global optimality of score zero follows from nonnegativity of a sum of absolute values.",
+      "hypotheses": "The desired example requires perfect M and N, strictness of M, and balanced host colour counts. Global minimality of N follows from its zero score.",
+      "nonvacuity": "The implication has active cases for every k from five onward, and each active case requires both concrete matchings in one host.",
+      "quantifiers": "For every k ≥ 5 there is one balanced colouring and a pair of perfect matchings at the fixed size n = 1.",
+      "scope_and_credit": "This sharpness clause records the quantitative answer supplied by TrureTuring to Hollom’s local-to-global comparison question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cb46de438822819a32464f6132409483c5da31f1ad7d8b105f9724bebea811f8",
+  "repository": "lean4human/L4H-20261210-004225-95AD-HollomStrictSwapMaxima",
+  "reviewer_operation": "site-review-hPjm-qdmKz4SdNy-Ncpatmc_wakHVWkQSdwUVZzShzw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review covers both sentences of Question 4.1 on page 11, the host and colour balance in the introduction, the absolute-deviation score in equation (1.2) and the swap in Claim 2.2. The frozen proposition gives universal upper bounds and existential attainment for the literal unrestricted and contextual balanced readings, plus an actual global minimizer in the same colouring, its gap bound and the specified balanced equality cases. The exact quantitative answers are credited to the fixed TrureTuring declaration.",
+  "source_digest": "becd7ffb282748584d204636f09a52f1fc92f91712332e0ad49183bbcbfdbfce",
+  "target_id": "proposition"
+}

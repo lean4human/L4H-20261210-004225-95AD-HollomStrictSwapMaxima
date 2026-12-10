@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each $k\\ge 1$, determine the largest value of $f_c(M)$ over all positive integers $n$, all edge colourings $c$ of $K_{2kn}$ with palette $[k]$, and all strict local minima $M$.",
+      "id": "host-and-matching",
+      "lean_fragment": "∀ (k : ℕ), 0 < k →\n    ((∀ (V : Type) [DecidableEq V] [Fintype V] (n : ℕ), 0 < n →\n        Fintype.card V = 2 * (k * n) →\n        ∀ (c : Sym2 V → Fin k) (M : Finset (Sym2 V)), Perfect M → Strict n M c →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each perfect matching $M$, let $m_i(M)$ count its edges of colour $i$ and set\n$$\nf_c(M)=\\sum_{i=1}^k |m_i(M)-n|.\n$$",
+      "id": "imbalance-score",
+      "lean_fragment": "(n : ℕ) (M : Finset (Sym2 V)) (c : Sym2 V → C) : ℤ :=\n  ∑ q, |(HollomSwapMaxima.edgeCount M c q : ℤ) - (n : ℤ)|",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A swap replaces distinct edges $uv,xy\\in M$ by either $ux,vy$ or $uy,vx$. The matching $M$ is a strict local minimum if every swap strictly increases $f_c$.",
+      "id": "strict-swaps",
+      "lean_fragment": "∀ u v x y : V, s(u, v) ∈ M → s(x, y) ∈ M → s(u, v) ≠ s(x, y) →\n    HollomSwapMaxima.score n M c < HollomSwapMaxima.score n (HollomSwapMaxima.swap M u v x y) c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The host colouring is balanced if each colour occurs on exactly $n(2kn-1)$ edges.",
+      "id": "host-balance",
+      "lean_fragment": "∀ q, HollomSwapMaxima.edgeCount HollomSwapMaxima.host c q = n * (Fintype.card V - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that this maximum is $0$ for $k\\le 2$ and $2$ for $k\\ge 3$.",
+      "id": "unrestricted-upper-bound",
+      "lean_fragment": "score n M c ≤ (if k ≤ 2 then 0 else 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In both cases the upper bound holds for every $n\\ge 1$ and equality must be attained at some $n\\ge 1$ for each $k$.",
+      "id": "unrestricted-attainment",
+      "lean_fragment": "∃ (n m : ℕ), 0 < n ∧ m = k * n ∧\n        ∃ (c : Sym2 (Fin m × Bool) → Fin k) (M : Finset (Sym2 (Fin m × Bool))),\n          Perfect M ∧ Strict n M c ∧ score n M c = (if k ≤ 2 then 0 else 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Under the additional requirement that $c$ be balanced, prove that the maximum is $0$ for $k\\le 3$ and $2$ for $k\\ge 4$. In both cases the upper bound holds for every $n\\ge 1$ and equality must be attained at some $n\\ge 1$ for each $k$.",
+      "id": "balanced-maximum",
+      "lean_fragment": "∀ (c : Sym2 V → Fin k) (M : Finset (Sym2 V)), Perfect M → Strict n M c → Balanced n c →\n          score n M c ≤ (if k ≤ 3 then 0 else 2)) ∧\n      ∃ (n m : ℕ), 0 < n ∧ m = k * n ∧\n        ∃ (c : Sym2 (Fin m × Bool) → Fin k) (M : Finset (Sym2 (Fin m × Bool))),\n          Balanced n c ∧ Perfect M ∧ Strict n M c ∧ score n M c = (if k ≤ 3 then 0 else 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive $n$, every colouring $c$, and every strict local minimum $M$, prove that there is a perfect matching $N$ that minimizes $f_c$ over all perfect matchings in the same colouring and satisfies\n$$\n0\\le f_c(M)-f_c(N)\\le 2.\n$$",
+      "id": "same-colouring-gap",
+      "lean_fragment": "∃ N : Finset (Sym2 V), Perfect N ∧\n              (∀ P : Finset (Sym2 V), Perfect P → score n N c ≤ score n P c) ∧\n              0 ≤ score n M c - score n N c ∧ score n M c - score n N c ≤ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that the gap of $2$ is attained for each $k\\ge 5$ by a balanced colouring at $n=1$ with $f_c(M)=2$ and $f_c(N)=0$.",
+      "id": "balanced-gap-attainment",
+      "lean_fragment": "(5 ≤ k →\n      ∃ (c : Sym2 (Fin k × Bool) → Fin k) (M N : Finset (Sym2 (Fin k × Bool))),\n        Balanced 1 c ∧ Perfect M ∧ Strict 1 M c ∧ score 1 M c = 2 ∧\n          Perfect N ∧ score 1 N c = 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-689c2a16bb59e495da63f19308b3923e52863783",
+  "reading": {
+    "en": {
+      "contribution": "The target gives the attainable maximum for each positive palette size under arbitrary and balanced host colourings, a gap of at most two to an actual minimizer, and balanced witnesses of gap two at target size one for every palette of at least five colours.",
+      "credit": "Lawrence Hollom posed Question 4.1 in arXiv:2410.07993v1 in 2024. The fixed TrureTuring declaration HollomSwap.result supplies the exact maxima, the comparison with a global minimizer, and the balanced sharpness examples.",
+      "motivation": "A matching that worsens under every two-edge swap can still exhibit colour imbalance. Hollom asks for the exact maximum score and how far such a matching can lie above the global minimum of its own colouring.",
+      "statement": "For each $k\\ge 1$, determine the largest value of $f_c(M)$ over all positive integers $n$, all edge colourings $c$ of $K_{2kn}$ with palette $[k]$, and all strict local minima $M$. Prove that this maximum is $0$ for $k\\le 2$ and $2$ for $k\\ge 3$. Under the additional requirement that $c$ be balanced, prove that the maximum is $0$ for $k\\le 3$ and $2$ for $k\\ge 4$. In both cases the upper bound holds for every $n\\ge 1$ and equality must be attained at some $n\\ge 1$ for each $k$.\n\nFor every positive $n$, every colouring $c$, and every strict local minimum $M$, prove that there is a perfect matching $N$ that minimizes $f_c$ over all perfect matchings in the same colouring and satisfies\n$$\n0\\le f_c(M)-f_c(N)\\le 2.\n$$\nShow that the gap of $2$ is attained for each $k\\ge 5$ by a balanced colouring at $n=1$ with $f_c(M)=2$ and $f_c(N)=0$.",
+      "title": "Hollom’s Question 4.1 on strict swap minima of colour imbalance"
+    },
+    "zh": {
+      "contribution": "目标刻画任意着色及平衡着色中每个正颜色数的可达最大值，并给出同一着色下实际全局最小匹配及差距上界二。每个至少五种颜色的情形都有每色目标为一的平衡着色达到差距二。",
+      "credit": "原问题由 Lawrence Hollom 在 2024 年的 arXiv:2410.07993v1 问题 4.1 提出。极值、全局差距及平衡取等见证对应 TrureTuring 固定提交中的 HollomSwap.result。",
+      "motivation": "每次两边交换都使颜色偏差严格增加的完美匹配仍可能不平衡。Hollom 询问这种匹配的最大得分，以及它与同一着色中的全局最小得分相差多少。",
+      "statement": "对每个 $k\\ge 1$，让正整数 $n$、完全图 $K_{2kn}$ 的 $[k]$ 边着色 $c$ 及其严格局部极小匹配 $M$ 变化，求 $f_c(M)$ 的最大值。证明任意着色下，$k\\le 2$ 时最大值为 $0$，$k\\ge 3$ 时为 $2$。在 $c$ 为平衡着色的条件下，证明 $k\\le 3$ 时最大值为 $0$，$k\\ge 4$ 时为 $2$。两种情形的上界都对每个 $n\\ge 1$ 成立，且对每个 $k$ 都要在某个 $n\\ge 1$ 达到上界。\n\n证明对每个正整数 $n$、每个着色 $c$ 和每个严格局部极小匹配 $M$，同一着色中存在一个使 $f_c$ 在所有完美匹配上取全局最小值的完美匹配 $N$，且\n$$\n0\\le f_c(M)-f_c(N)\\le 2.\n$$\n证明对每个 $k\\ge 5$，存在 $n=1$ 时的平衡着色和相应的匹配，使 $f_c(M)=2$ 且 $f_c(N)=0$，从而达到差距 $2$。",
+      "title": "Hollom 问题 4.1 中严格局部极小匹配的颜色偏差"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-004225-95AD-HollomStrictSwapMaxima",
+  "review_scope": {
+    "boundary_cases": "Both parameters are positive. A single matching edge at k = n = 1 makes the strict condition vacuous and gives score zero. At k = 3 the two maxima differ, at k = 4 the balanced maximum is two, and balanced gap attainment is asserted for k ≥ 5.",
+    "correspondence": {
+      "conclusion": "The target gives universal upper bounds and attaining examples for both host readings, an actual minimizer in the same colouring with score gap in [0, 2], and balanced instances attaining gap two when k is at least five.",
+      "correspondence": "The frozen manuscript and Lean spell out the literal arbitrary-colouring question and its balanced context. The maximum branches quantify every positive size for the upper bounds and supply an attaining size for each palette. The gap branch compares perfect matchings within one colouring.",
+      "definitions": "Equation (1.2) on page 2 gives the sum of the absolute deviations. Claim 2.2 on page 3 gives the two-edge replacement. Relabelling the endpoints supplies both reconnections. The introduction defines balance by equal host colour counts.",
+      "hypotheses": "Take positive integers k and n, a complete simple graph on 2kn vertices with k available colours, and a perfect matching that strictly increases in score after every swap. Only the balanced branches require equal counts of every host colour.",
+      "reviewer": "site-review-hPjm-qdmKz4SdNy-Ncpatmc_wakHVWkQSdwUVZzShzw",
+      "scope": "The exact thresholds and attainment ranges give a positive proposition answering the two sentences of Question 4.1. They are attributed to the fixed TrureTuring result. The separate global asymptotic and H-factor questions lie outside this proposition.",
+      "source_statement": "Read both sentences of Hollom Question 4.1 in §4, printed page 11 of arXiv:2410.07993v1. The first asks for the largest strict local score in terms of k and the second compares it with the global minimum."
+    },
+    "dependencies": "Target.lean imports Mathlib and defines the matching, score, swap and balance locally. The proposed solution cites the exact upstream HollomSwap.result at b253d330cf4d798996da941c53ba792e34f46e40 and adapts the definitions.",
+    "domains": "Finite vertex types of cardinality 2(k n) represent complete graphs. Non-diagonal unordered pairs represent edges, Fin k represents the palette, and Fin m × Bool with m = k n gives the correct host size in the existential clauses.",
+    "nonvacuity": "For each positive k each maximum includes an explicit existential attainment obligation at a positive size. In the gap clause, the given perfect matching also makes the comparison class nonempty.",
+    "preparer": "site-publication-689c2a16bb59e495da63f19308b3923e52863783",
+    "reviewer": "site-review-hPjm-qdmKz4SdNy-Ncpatmc_wakHVWkQSdwUVZzShzw",
+    "source_sha256": "becd7ffb282748584d204636f09a52f1fc92f91712332e0ad49183bbcbfdbfce",
+    "target_digest": "6a28d5bcdceb4e8de8dce00ae2358eebe2fe78b9cd64833143c8d98a30576edc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Lawrence Hollom"
+    ],
+    "locator": "§4, Question 4.1 (p. 11). The score is defined in (1.2) on p. 2 and the swap in Claim 2.2 on p. 3.",
+    "path": "README.md",
+    "prior_credit": "Lawrence Hollom posed Question 4.1 in arXiv:2410.07993v1 (2024). TrureTuring’s pinned HollomSwap.Question.result proves the unrestricted and balanced maxima, constructs matching examples that attain them, and proves the gap bound with balanced sharpness for each k ≥ 5.",
+    "revision": "689c2a16bb59e495da63f19308b3923e52863783",
+    "sha256": "becd7ffb282748584d204636f09a52f1fc92f91712332e0ad49183bbcbfdbfce"
+  },
+  "source_digest": "becd7ffb282748584d204636f09a52f1fc92f91712332e0ad49183bbcbfdbfce",
+  "sources": {
+    "README.md": {
+      "sha256": "becd7ffb282748584d204636f09a52f1fc92f91712332e0ad49183bbcbfdbfce"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset\nopen scoped BigOperators\n\n/-- A matching with one incident edge at each vertex. -/\ndef HollomSwapMaxima.Perfect {V : Type*} (M : Finset (Sym2 V)) : Prop :=\n  (∀ e ∈ M, ¬e.IsDiag) ∧ (∀ v : V, ∃! e : Sym2 V, e ∈ M ∧ v ∈ e)\n\ndef HollomSwapMaxima.edgeCount {V C : Type*} [DecidableEq C]\n    (M : Finset (Sym2 V)) (c : Sym2 V → C) (q : C) : ℕ :=\n  (M.filter fun e => c e = q).card\n\ndef HollomSwapMaxima.score {V C : Type*} [Fintype C] [DecidableEq C]\n    (n : ℕ) (M : Finset (Sym2 V)) (c : Sym2 V → C) : ℤ :=\n  ∑ q, |(HollomSwapMaxima.edgeCount M c q : ℤ) - (n : ℤ)|\n\ndef HollomSwapMaxima.swap {V : Type*} [DecidableEq V]\n    (M : Finset (Sym2 V)) (u v x y : V) : Finset (Sym2 V) :=\n  insert s(u, x) (insert s(v, y) ((M.erase s(u, v)).erase s(x, y)))\n\n/-- Quantifying over both orientations of each edge tests both reconnections. -/\ndef HollomSwapMaxima.Strict {V C : Type*} [DecidableEq V] [Fintype C] [DecidableEq C]\n    (n : ℕ) (M : Finset (Sym2 V)) (c : Sym2 V → C) : Prop :=\n  ∀ u v x y : V, s(u, v) ∈ M → s(x, y) ∈ M → s(u, v) ≠ s(x, y) →\n    HollomSwapMaxima.score n M c < HollomSwapMaxima.score n (HollomSwapMaxima.swap M u v x y) c\n\ndef HollomSwapMaxima.host {V : Type*} [DecidableEq V] [Fintype (Sym2 V)] : Finset (Sym2 V) :=\n  Finset.univ.filter fun e => ¬e.IsDiag\n\ndef HollomSwapMaxima.Balanced {V C : Type*} [DecidableEq V] [Fintype V]\n    [Fintype (Sym2 V)] [DecidableEq C] (n : ℕ) (c : Sym2 V → C) : Prop :=\n  ∀ q, HollomSwapMaxima.edgeCount HollomSwapMaxima.host c q = n * (Fintype.card V - 1)\n\nopen HollomSwapMaxima (Perfect Strict Balanced score)\n\n/-- Hollom's Question 4.1 with the two host assumptions and the gap in the same colouring. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (k : ℕ), 0 < k →\n    ((∀ (V : Type) [DecidableEq V] [Fintype V] (n : ℕ), 0 < n →\n        Fintype.card V = 2 * (k * n) →\n        ∀ (c : Sym2 V → Fin k) (M : Finset (Sym2 V)), Perfect M → Strict n M c →\n          score n M c ≤ (if k ≤ 2 then 0 else 2) ∧\n            ∃ N : Finset (Sym2 V), Perfect N ∧\n              (∀ P : Finset (Sym2 V), Perfect P → score n N c ≤ score n P c) ∧\n              0 ≤ score n M c - score n N c ∧ score n M c - score n N c ≤ 2) ∧\n      ∃ (n m : ℕ), 0 < n ∧ m = k * n ∧\n        ∃ (c : Sym2 (Fin m × Bool) → Fin k) (M : Finset (Sym2 (Fin m × Bool))),\n          Perfect M ∧ Strict n M c ∧ score n M c = (if k ≤ 2 then 0 else 2)) ∧\n    ((∀ (V : Type) [DecidableEq V] [Fintype V] [Fintype (Sym2 V)] (n : ℕ), 0 < n →\n        Fintype.card V = 2 * (k * n) →\n        ∀ (c : Sym2 V → Fin k) (M : Finset (Sym2 V)), Perfect M → Strict n M c → Balanced n c →\n          score n M c ≤ (if k ≤ 3 then 0 else 2)) ∧\n      ∃ (n m : ℕ), 0 < n ∧ m = k * n ∧\n        ∃ (c : Sym2 (Fin m × Bool) → Fin k) (M : Finset (Sym2 (Fin m × Bool))),\n          Balanced n c ∧ Perfect M ∧ Strict n M c ∧ score n M c = (if k ≤ 3 then 0 else 2)) ∧\n    (5 ≤ k →\n      ∃ (c : Sym2 (Fin k × Bool) → Fin k) (M N : Finset (Sym2 (Fin k × Bool))),\n        Balanced 1 c ∧ Perfect M ∧ Strict 1 M c ∧ score 1 M c = 2 ∧\n          Perfect N ∧ score 1 N c = 0)\n",
+    "state": "preparing",
+    "target_digest": "6a28d5bcdceb4e8de8dce00ae2358eebe2fe78b9cd64833143c8d98a30576edc"
+  },
+  "target_id": "proposition"
+}
