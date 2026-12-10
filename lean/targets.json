@@ -24,6 +24,30 @@
           "value": "这两个极值刻画每次两边交换都使颜色偏差增大时，偏差还能有多大。差距上界将这样的匹配与同一着色中的全局最优匹配比较。"
         }
       },
+      "review": {
+        "boundary_cases": "Both parameters are positive. A single matching edge at k = n = 1 makes the strict condition vacuous and gives score zero. At k = 3 the two maxima differ, at k = 4 the balanced maximum is two, and balanced gap attainment is asserted for k ≥ 5.",
+        "correspondence": {
+          "conclusion": "The target gives universal upper bounds and attaining examples for both host readings, an actual minimizer in the same colouring with score gap in [0, 2], and balanced instances attaining gap two when k is at least five.",
+          "correspondence": "The frozen manuscript and Lean spell out the literal arbitrary-colouring question and its balanced context. The maximum branches quantify every positive size for the upper bounds and supply an attaining size for each palette. The gap branch compares perfect matchings within one colouring.",
+          "definitions": "Equation (1.2) on page 2 gives the sum of the absolute deviations. Claim 2.2 on page 3 gives the two-edge replacement. Relabelling the endpoints supplies both reconnections. The introduction defines balance by equal host colour counts.",
+          "hypotheses": "Take positive integers k and n, a complete simple graph on 2kn vertices with k available colours, and a perfect matching that strictly increases in score after every swap. Only the balanced branches require equal counts of every host colour.",
+          "reviewer": "site-review-hPjm-qdmKz4SdNy-Ncpatmc_wakHVWkQSdwUVZzShzw",
+          "scope": "The exact thresholds and attainment ranges give a positive proposition answering the two sentences of Question 4.1. They are attributed to the fixed TrureTuring result. The separate global asymptotic and H-factor questions lie outside this proposition.",
+          "source_statement": "Read both sentences of Hollom Question 4.1 in §4, printed page 11 of arXiv:2410.07993v1. The first asks for the largest strict local score in terms of k and the second compares it with the global minimum."
+        },
+        "dependencies": "Target.lean imports Mathlib and defines the matching, score, swap and balance locally. The proposed solution cites the exact upstream HollomSwap.result at b253d330cf4d798996da941c53ba792e34f46e40 and adapts the definitions.",
+        "domains": "Finite vertex types of cardinality 2(k n) represent complete graphs. Non-diagonal unordered pairs represent edges, Fin k represents the palette, and Fin m × Bool with m = k n gives the correct host size in the existential clauses.",
+        "evidence": {
+          "audit_sha256": "008de8d767d317fc75e765d68e500ff8b238f29bcca7344da963e4601a64ae88",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cb46de438822819a32464f6132409483c5da31f1ad7d8b105f9724bebea811f8"
+        },
+        "nonvacuity": "For each positive k each maximum includes an explicit existential attainment obligation at a positive size. In the gap clause, the given perfect matching also makes the comparison class nonempty.",
+        "preparer": "site-publication-689c2a16bb59e495da63f19308b3923e52863783",
+        "reviewer": "site-review-hPjm-qdmKz4SdNy-Ncpatmc_wakHVWkQSdwUVZzShzw",
+        "source_sha256": "becd7ffb282748584d204636f09a52f1fc92f91712332e0ad49183bbcbfdbfce",
+        "target_digest": "6a28d5bcdceb4e8de8dce00ae2358eebe2fe78b9cd64833143c8d98a30576edc"
+      },
       "source": {
         "authors": [
           "Lawrence Hollom"
@@ -34,7 +58,7 @@
         "revision": "689c2a16bb59e495da63f19308b3923e52863783",
         "sha256": "becd7ffb282748584d204636f09a52f1fc92f91712332e0ad49183bbcbfdbfce"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6a28d5bcdceb4e8de8dce00ae2358eebe2fe78b9cd64833143c8d98a30576edc"
     }
   }
