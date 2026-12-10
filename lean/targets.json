@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-004225-95AD-HollomStrictSwapMaxima",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each $k\\ge 1$, determine the largest value of $f_c(M)$ over all positive integers $n$, all edge colourings $c$ of $K_{2kn}$ with palette $[k]$, and all strict local minima $M$. Prove that this maximum is $0$ for $k\\le 2$ and $2$ for $k\\ge 3$. Under the additional requirement that $c$ be balanced, prove that the maximum is $0$ for $k\\le 3$ and $2$ for $k\\ge 4$. In both cases the upper bound holds for every $n\\ge 1$ and equality must be attained at some $n\\ge 1$ for each $k$.\n\nFor every positive $n$, every colouring $c$, and every strict local minimum $M$, prove that there is a perfect matching $N$ that minimizes $f_c$ over all perfect matchings in the same colouring and satisfies\n$$\n0\\le f_c(M)-f_c(N)\\le 2.\n$$\nShow that the gap of $2$ is attained for each $k\\ge 5$ by a balanced colouring at $n=1$ with $f_c(M)=2$ and $f_c(N)=0$.",
+          "title": "Hollom’s Question 4.1 on strict swap minima of colour imbalance",
+          "value": "The exact maxima quantify how much colour imbalance can persist when every two-edge swap worsens it. The gap bound compares such a matching with a global minimizer in the same colouring."
+        },
+        "zh": {
+          "statement": "对每个 $k\\ge 1$，让正整数 $n$、完全图 $K_{2kn}$ 的 $[k]$ 边着色 $c$ 及其严格局部极小匹配 $M$ 变化，求 $f_c(M)$ 的最大值。证明任意着色下，$k\\le 2$ 时最大值为 $0$，$k\\ge 3$ 时为 $2$。在 $c$ 为平衡着色的条件下，证明 $k\\le 3$ 时最大值为 $0$，$k\\ge 4$ 时为 $2$。两种情形的上界都对每个 $n\\ge 1$ 成立，且对每个 $k$ 都要在某个 $n\\ge 1$ 达到上界。\n\n证明对每个正整数 $n$、每个着色 $c$ 和每个严格局部极小匹配 $M$，同一着色中存在一个使 $f_c$ 在所有完美匹配上取全局最小值的完美匹配 $N$，且\n$$\n0\\le f_c(M)-f_c(N)\\le 2.\n$$\n证明对每个 $k\\ge 5$，存在 $n=1$ 时的平衡着色和相应的匹配，使 $f_c(M)=2$ 且 $f_c(N)=0$，从而达到差距 $2$。",
+          "title": "Hollom 问题 4.1 中严格局部极小匹配的颜色偏差",
+          "value": "这两个极值刻画每次两边交换都使颜色偏差增大时，偏差还能有多大。差距上界将这样的匹配与同一着色中的全局最优匹配比较。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Lawrence Hollom"
+        ],
+        "locator": "§4, Question 4.1 (p. 11). The score is defined in (1.2) on p. 2 and the swap in Claim 2.2 on p. 3.",
+        "path": "README.md",
+        "prior_credit": "Lawrence Hollom posed Question 4.1 in arXiv:2410.07993v1 (2024). TrureTuring’s pinned HollomSwap.Question.result proves the unrestricted and balanced maxima, constructs matching examples that attain them, and proves the gap bound with balanced sharpness for each k ≥ 5.",
+        "revision": "689c2a16bb59e495da63f19308b3923e52863783",
+        "sha256": "becd7ffb282748584d204636f09a52f1fc92f91712332e0ad49183bbcbfdbfce"
+      },
+      "state": "preparing",
+      "target_digest": "6a28d5bcdceb4e8de8dce00ae2358eebe2fe78b9cd64833143c8d98a30576edc"
+    }
+  }
 }
