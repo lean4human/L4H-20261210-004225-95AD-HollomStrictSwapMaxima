@@ -2,26 +2,41 @@
 import Target
 import D5.S3.Combinatorics.PerfectMatchings.HollomSwap.Question
 
-open D5.S3.Combinatorics.PerfectMatchings.HollomSwap
+namespace D5.S3.Combinatorics.PerfectMatchings.HollomSwap
+
+private theorem hollomSwapMaxima_perfect_iff {V : Type*} [DecidableEq V]
+    (M : Finset (Sym2 V)) :
+    Perfect M ↔ HollomSwapMaxima.Perfect M := by
+  rfl
+
+private theorem hollomSwapMaxima_score_eq {V C : Type*} [DecidableEq V] [Fintype C]
+    [DecidableEq C] (n : ℕ) (M : Finset (Sym2 V)) (c : Sym2 V → C) :
+    score n M c = HollomSwapMaxima.score n M c := by
+  rfl
 
 private theorem hollomSwapMaxima_strict_iff {V C : Type*} [DecidableEq V] [Fintype C]
     [DecidableEq C] (n : ℕ) (M : Finset (Sym2 V)) (c : Sym2 V → C) :
     Strict n M c ↔ HollomSwapMaxima.Strict n M c := by
-  have transport {A B : Finset (Sym2 V)} (hlt : score n M c < score n A c) (he : A = B) :
-      score n M c < score n B c := he ▸ hlt
-  constructor
-  all_goals
-    intro h u v x y hu hx hne
-    refine transport (h u v x y hu hx hne) ?_
+  have swap_eq (u v x y : V) :
+      swap M u v x y = HollomSwapMaxima.swap M u v x y := by
     first
     | rfl
     | ext e
       simp only [swap, HollomSwapMaxima.swap, Finset.mem_insert, Finset.mem_erase,
         Finset.mem_union, Finset.mem_sdiff, Finset.mem_singleton, Finset.mem_filter, not_or] <;> tauto
+  unfold Strict HollomSwapMaxima.Strict
+  simp only [swap_eq, hollomSwapMaxima_score_eq]
 
-theorem wishpool_solution : wishpool_target_prop := by
+private theorem hollomSwapMaxima_balanced_iff {V C : Type*} [DecidableEq V] [Fintype V]
+    [Fintype (Sym2 V)] [DecidableEq C] (n : ℕ) (c : Sym2 V → C) :
+    Balanced n c ↔ HollomSwapMaxima.Balanced n c := by
+  unfold Balanced HollomSwapMaxima.Balanced host HollomSwapMaxima.host
+    edges HollomSwapMaxima.edgeCount
+  simp only [Nat.mul_comm]
+
+theorem _root_.wishpool_solution : wishpool_target_prop := by
   intro k hk
-  simpa only [hollomSwapMaxima_strict_iff, Perfect, HollomSwapMaxima.Perfect,
-    Balanced, HollomSwapMaxima.Balanced, host, HollomSwapMaxima.host, score,
-    HollomSwapMaxima.score, dev, edges, HollomSwapMaxima.edgeCount, Nat.mul_comm] using
-    (D5.S3.Combinatorics.PerfectMatchings.HollomSwap.result k hk)
+  simpa only [hollomSwapMaxima_perfect_iff, hollomSwapMaxima_score_eq,
+    hollomSwapMaxima_strict_iff, hollomSwapMaxima_balanced_iff] using (result k hk)
+
+end D5.S3.Combinatorics.PerfectMatchings.HollomSwap
